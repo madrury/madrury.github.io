@@ -22,18 +22,18 @@ $$
 $$
 </div>
 
-It's in the rules of aquisition: we want to maximize our profit.[^Ferengi] 
+It's in the Rules of Acquisition: we want to maximize our profit.[^Ferengi] 
 
 When pricing a product, it is a basic strategy to set a price that maximizes expected profit. Mature organizations often employ analysts or data scientists whose sole role is to solve this estimation problem: what is this profit maximizing price?
 
 In this essay, we study a basic statistical approach to this problem, which we call the **participation-intensity model**. This is useful when we have collected data that observes customers at various prices, either purchasing the product (participating) or not, and noting the collected profit (intensity) when they do. We derive a closed form expression for the profit-maximizing price, and then use this expression to develop a confidence interval for it. We finish by explaining some curious properties of this interval.
 
-The participation-intensity terminology we use here is drawn from [labor economics literature](https://economics.stackexchange.com/questions/2941/what-is-the-difference-between-intensive-margin-and-extensive-margin-in-labor-ec). In that field, the **extensive margin** refers to labor force participation, and the **intensive margin** refers to the amount of labor given participation. It's common to refer to the type of models discussed here as **two-part models**, coined in the 1983 RAND study of health care expenditure from [Duan, Manning, Morris & Newhouse](https://www.rand.org/pubs/reports/R2754.html):
+The participation-intensity terminology we choose here is drawn from [labor economics literature](https://economics.stackexchange.com/questions/2941/what-is-the-difference-between-intensive-margin-and-extensive-margin-in-labor-ec). In that field, the **extensive margin** refers to labor force participation, and the **intensive margin** refers to the amount of labor given participation. There are a couple other naming conventions. It's common to refer to the type of models discussed here as **two-part models**, coined in the 1983 RAND study of health care expenditure from [Duan, Manning, Morris & Newhouse](https://www.rand.org/pubs/reports/R2754.html):
 
 > The two-part model is an attempt to correct the problem with nonspenders in the one-part model by separating behavior into two stages, first a decision to have positive expenses, and then a decision about the level of expenses, *conditional* on its being positive.
 {: .typewriter}
 
-This name somewhat stuck, but it lacks the comparative sense when found in the wild, and anyway, it strikes me as flavorless. Actuaries call a very similar thing **frequency-severity** models, in that context the event is a bad thing and we lose latinum when it occurs. In any case, <span class="comrades">comrades</span> may forgive me for stretching terminology.
+This name somewhat stuck. It makes sense in the RAND report where it's used in a comparative sense against a simpler one-part model; outside of that context it strikes me as opaque. Actuaries call a very similar thing **frequency-severity** models; in that context the event is a bad thing and we lose latinum when it occurs. In any case, <span class="comrades">comrades</span> may forgive me for stretching terminology.
 
 The closed form expression we derive is not novel, it appears, for example, in REFERENCE, though the analysis here is our own original work.
 
@@ -53,7 +53,7 @@ $$ D = 0 \implies Y = 0 $$
 
 Otherwise, $$Y$$ may be a random[^random-influences] or deterministic function of $$X$$. In this essay we model $$Y$$ as a random variable, and estimate its dependence on $$X$$ with a model.
 
-We have the freedom to set prices $$X$$ to meet our firm's objectives. The most basic way to look at it is: we would like to set prices so as to maximize the conditional profit $$Y \mid X$$. Given that $$Y$$ is a random function of $$X$$, we can't take that completely literally, this is what expectations are for. We seek a price maximizing the conditional expected profit $$\E[Y \mid X = x]$$, a deterministic function of $$X$$. This sets the game:
+We have the freedom to set prices $$X$$ to meet our firm's objectives. The most basic way to look at it is: we would like to set prices so as to maximize the conditional profit $$Y \mid X$$. Given that $$Y$$ is a random function of $$X$$, we seek a price maximizing the conditional expected profit $$\E[Y \mid X = x]$$, a deterministic function of $$X$$. This sets the game:
 
 {% capture goal %}
 Determine the price $$X = x$$ that maximizes the conditional expected profit $$\E[Y \mid X = x]$$.
@@ -88,16 +88,7 @@ Thus, we may hopefully imagine that the expected profit has a wave-like shape, c
 
 ![Example Participation Intensity Function]({{ site.url }}/img/pif_participation_intensity_function.png){: .center-img}
 
-If we're to have any hope at maximizing the expected profit in practice, we better have some data on hand that records how customers respond to various prices. It'll look something like this:
-
-|    x |   d |    y |
-|-----:|----:|-----:|
-| 1.78 |   0 | 0.00 |
-| 1.00 |   1 | 0.15 |
-| 1.18 |   0 | 0.00 |
-| 1.63 |   1 | 0.49 |
-
-Since we'll have observed $$X$$ for at most a finite number of possible values, and the purchase decision (and possibly the conditional profit) are random, we need a model to estimate the participation and intensity. Possibly the simplest approach is linear regression for the intensity:
+If we're to have any hope at maximizing the expected profit in practice, we better have some data on hand that records how customers respond to various prices. Since we'll have observed $$X$$ for at most a finite number of possible values, and the purchase decision (and possibly the conditional profit) are random, we need a model to estimate the participation and intensity. Possibly the simplest approach is linear regression for the intensity:
 
 $$ \lawof \left( Y \mid D = 1, X = x \right) = \text{Normal}(\mu = a + bx, \sigma^2) $$ 
 
@@ -113,7 +104,7 @@ With these models, the expected profit is:
 
 $$ \E[Y \mid X = x] = \frac{a + b x}{1 + \exp \left( -(\alpha + \beta x) \right)} $$
 
-We call this class of functions **participation-intensity functions**. 
+We call this class of functions **participation-intensity functions**. The economic intuition we described above requires $$a \leq 0, b > 0, \beta < 0$$, which we call the **usual regime** of the parameters. The plot above shows the graph of an archetypal function whose parameters lie in the usual regime. We refer to the graph of a participation-intensity function as a **participation-intensity curve**.
 
 We turn to an analysis of this class of functions, with the following goals: 
 
@@ -126,16 +117,16 @@ These goals will occupy us for the next section.
 
 ## Analysis of the Critical Point
 
-In this section, we work with a static participation-intensity function; the parameters $$a, b, \alpha, \beta$$ are fixed. Throughout, we assume that $$b \neq 0$$ and $$\beta \neq 0$$.
+In this section, we work with a static participation-intensity function; the parameters $$a, b, \alpha, \beta$$ are fixed.
+
+$$ f(x) \defeq (a + bx) s(\alpha + \beta x) $$
+
+Throughout this section, we assume that $$b \neq 0$$ and $$\beta \neq 0$$.
 
 - If $$b = 0$$, the intensity does not depend on the price, which is unrealistic. 
 - If $$\beta = 0$$, the participation does not depend on the price, and $$f$$ is linear, with no critical point at all.
 
-We introduce the coordinate $$\eta(x) \defeq \alpha + \beta x$$. Since $$\beta \neq 0$$, as $$x$$ ranges over the real line so does $$\eta$$, the mapping is $$x \mapsto \eta$$ is bijective. We note for later that the coordinate change preserves directionality when $\beta > 0$, and reverses it when $\beta < 0$.
-
-Our function is:
-
-$$ f(x) \defeq (a + bx) s(\eta) $$
+We introduce the coordinate $$\eta(x) \defeq \alpha + \beta x$$. Since $$\beta \neq 0$$, as $$x$$ ranges over the real line so does $$\eta$$, and the mapping $$x \mapsto \eta$$ is bijective. We note for later that the coordinate change preserves directionality when $$\beta > 0$$, and reverses it when $$\beta < 0$$.
 
 We want to study the critical points of $$f$$, so we differentiate:
 
@@ -182,8 +173,10 @@ $$
 Now, the left hand side of this equation is a *strictly increasing* function of $$\eta$$. And:
 
 $$
+ \begin{gather}
 \eta \rightarrow -\infty \implies \exp(\eta) + \eta \rightarrow -\infty \\
 \eta \rightarrow \infty \implies \exp(\eta) + \eta \rightarrow \infty
+\end{gather}
 $$
 
 Thus, the left hand side must, by the intermediate value theorem, attain the value $$\lambda$$ for some value of $$\eta$$. Since we have *strict* monotonicity, this can happen exactly once, so the critical point is unique.
@@ -214,7 +207,7 @@ Putting everything together, in $$x$$ coordinates:
 - $$ \sign f'(x) = - \sign(b) \sign(\beta) = - \sign(b \beta) $$ to the *left* of the critical point.
 - $$ \sign f'(x) = \sign(b) \sign(\beta) = \sign(b \beta) $$ to the *right* of the critical point.
 
-Thus when $$b \beta < 0$$ the function $f$ is increasing to the left of its ciritcal point and decreasing to the right of it, it's shaped like $$\frown$$. When $$b \beta > 0$$ this reverses, and $$f$$ is shaped like $$\smile$$. This charecterizes when the critical point is a maxima:
+Thus when $$b \beta < 0$$ the function $$f$$ is increasing to the left of its critical point and decreasing to the right of it: it's shaped like $$\frown$$. When $$b \beta > 0$$ this reverses, and $$f$$ is shaped like $$\smile$$. This characterizes when the critical point is a maximum:
 
 {% capture maxima %}
 Assuming that $$b \beta \neq 0$$, $$f$$'s unique critical point is a maximum exactly when $$b \beta < 0$$, and a minimum when $$b \beta > 0$$.
@@ -226,7 +219,7 @@ To complete our programme, we seek a closed-form expression for the critical poi
 
 $$\exp(\eta) + \eta = \lambda$$
 
-If we are restricted to the analytic functions appearing in an everyday Calculus textbook, there is no closed-form solution. But all hope is not lost: there is a common enough special function that, when added to our toolset, provides a solution.
+If we are restricted to the elementary functions appearing in an everyday Calculus textbook, there is no closed-form solution. But all hope is not lost: there is a common enough special function that, when added to our toolset, provides a solution.
 
 The [**Lambert W Function**](https://en.wikipedia.org/wiki/Lambert_W_function) is a special function $$W: [-1/e, \infty) \rightarrow [-1, \infty)$$[^branches] that inverts the mapping $$t \mapsto t \exp(t)$$. That is:
 
@@ -244,7 +237,7 @@ $$
 \end{align}
 $$
 
-The "$$W$$ function composed with an exponential" term that appears in our solution is common enough to have its own name and notation, the [Wright omega function](https://en.wikipedia.org/wiki/Wright_omega_function):
+The "$$W$$ function composed with an exponential" term that appears in our solution is common enough to have its own name and notation, the [**Wright Omega Function**](https://en.wikipedia.org/wiki/Wright_omega_function):
 
 $$ \omega(z) \defeq W(\exp(z)) $$
 
@@ -263,13 +256,21 @@ In $$x$$ coordinates:
 
 $$ x^* = \frac{\eta^* - \alpha}{\beta} = \frac{\lambda - \alpha - \omega(\lambda)}{\beta}$$
 
-Using $$\lambda = \alpha - 1 - \frac{a \beta}{b}$$ gives the alternate expression:
+Using $$\lambda = \alpha - 1 - \frac{a \beta}{b}$$ gives the alternate "economic" expression:
 
 $$ x^* = -\frac{a}{b} - \frac{1 + \omega(\lambda)}{\beta}$$
 {% endcapture %}
 {% include result.html content=expression name="Closed Form Expression" %}
 
-This last expression for $$x^*$$ is quite evocative. The $$-\frac{a}{b}$$ term is the solution to $$a + bx = 0$$, the conditional profit; i.e. it is the **break-even price** on a sale. Anything less than this leads to us losing latinum on each and every sale; we must price higher than this to stay solvent. The other term is our premium: it's the best we can do on top of the break-even price. The premium is always positive, since $$\omega > 0$$, and in the usual parameter regime where $$a < 0, b > 0, \beta < 0$$, so is the break-even price:
+Thinking generally, we've shown that the critical point $$x^*$$ is a *smooth* function of the parameters $$a, b, \alpha, \beta$$[^implicit-function-theorem] where it is defined. When we want to emphasise this point of view, we lovingly abuse notation and write:
+
+$$
+x^* = x^*(a, b, \alpha, \beta)
+$$
+
+So, for example, we will later on consider expressions like $$\frac{\partial x^*}{\partial \alpha}$$, which are again smooth functions of the parameters.
+
+This last expression for $$x^*$$, the one we called "economic", is quite revealing. The $$-\frac{a}{b}$$ term is the solution to $$a + bx = 0$$ (the intensity); i.e. it is the **break-even price** on a sale. Anything less than this leads to us losing latinum on each and every sale; we must price higher than this to stay solvent. The other term is our premium: it's the best we can do on top of the break-even price. In the usual parameter regime where $$a \leq 0, b > 0, \beta < 0$$ the premium is always positive and so is the break-even price:
 
 $$ x^* = \left\lvert \frac{a}{b} \right\rvert + \frac{1 + \omega(\lambda)}{\lvert \beta \rvert}$$
 
@@ -286,7 +287,7 @@ For another example, we fix all but $$b$$ and let $$b \searrow 0$$:
 Again, qualitatively this works out. As $$b \searrow 0$$, the break-even price $$\left\lvert \frac{a}{b} \right\rvert \rightarrow \infty$$. In the usual regime $$\lambda \rightarrow - \infty$$, so $$1 + \omega(\lambda) \rightarrow 1$$, and the premium settles to $$1 / \lvert \beta \rvert$$, soon dwarfed by the break-even price. We're forced to set higher prices, otherwise we lose even when we sell.
 
 
-## Models for the Participation Intensity Curve
+## Models for the Participation-Intensity Curve
 
 Having eaten our fill of analysis, we turn to statistics. The world does not hand us a participation-intensity curve; at best it provides us some data, and leaves us to draw a curve out of it. Data like this:
 
@@ -309,10 +310,10 @@ Given this setup, we can estimate $$\params = (a, b, \sigma, \alpha, \beta)$$ by
 
 ### Maximum Likelihood
 
-Crucially, in our setup: $$D$$ is observable.[^not-always-the-case] This means the proper likelihood for an observation $$(y, d, x)$$ derives from the *joint* probability of observing $$D = d, Y \in [y, y + dy]$$ under the parameters $$\params$$ when $$X = x$$:
+Crucially, in our setup: $$D$$ is observable.[^not-always-the-case] This means the proper likelihood for an observation $$(y, d, x)$$ derives from the *joint* probability of observing $$Y \in [y, y + dy], D = d$$ under the parameters $$\params$$ when $$X = x$$:
 
 $$ 
-\P \left( Y \in [y, y + dy], D = d \mid X = x \right)
+\P \left(Y \in [y, y + dy], D = d \mid X = x \right)
 $$
 
 which factors as:
@@ -323,7 +324,7 @@ $$
 
 Let's look at this product in two cases.
 
-**Case $$d = 0$$**: Here $$y = 0$$ deterministically, so any such datapoint must have $$y = 0$$ as well. The first factor is always one, and the likelihood of such a datapoint $$(y=0, d=0, x)$$ is:
+**Case $$d = 0$$**: Any such datapoint must have $$y = 0$$ as well. The first factor is always one, and the likelihood of such a datapoint $$(y = 0, d = 0, x)$$ is:
 
 $$
 \begin{align}
@@ -340,7 +341,7 @@ which results in:
 
 $$
 \begin{align}
-\P(D = 1 & \mid X = x) \P(Y \in [y, y + dy] \mid D = 1, X = x) \\
+\P(Y \in [y, y + dy] \mid D = 1, X = x) \P(D = 1 & \mid X = x)  \\
 &= s(\alpha + \beta x) \int_y^{y + dy} p(t \mid  D = 1, x) \, dt
 \end{align}
 $$
@@ -355,12 +356,12 @@ Taken over an entire dataset $$\dataset = \left\{ y_i, d_i, x_i \right\}$$, we g
 
 $$
 \begin{align}
-L(\params; \dataset) & \defeq \prod_i \P(D = d_i \mid X = x_i) \prod_{i: \ d_i = 1} p(y_i \mid x_i, D = 1) \\
+L(\params; \dataset) & \defeq \prod_i \P(D = d_i \mid X = x_i) \prod_{i: \ d_i = 1} p(y_i \mid D = 1, x_i) \\
 &= \prod_i s(\alpha + \beta x_i)^{d_i} (1 - s(\alpha + \beta x_i))^{1 - d_i} \prod_{i: \ d_i = 1} p(y_i \mid D = 1, x_i)
 \end{align}
 $$
 
-The first factor here is the likelihood of a logistic regression model for $$D \mid X$$, fit to all the available data. This factor depends only on the parameters $$\alpha, \beta$$. The second factor is the likelihood for a linear model of $$Y \mid X, D = 1$$, but fit to only data with $$D = 1$$. This factor depends only on the parameters $$a, b, \sigma$$. Because each factor depends on distinct parameters, we may maximize the likelihood by maximizing each factor individually. This justifies fitting:
+The first factor here is the likelihood of a logistic regression model for $$D \mid X$$, fit to all the available data. This factor depends only on the parameters $$\alpha, \beta$$. The second factor is the likelihood for a linear model of $$Y \mid D = 1, X$$, but fit to only data with $$D = 1$$. This factor depends only on the parameters $$a, b, \sigma$$. Because each factor depends on distinct parameters, we may maximize the likelihood by maximizing each factor individually. This justifies fitting:
 
 - A logistic regression to all the $$d_i, x_i$$ to estimate the parameters $$\alpha, \beta$$.
 - A linear regression to only the subset of data with $$d_i = 1$$ to estimate the parameters $$a, b, \sigma$$.
@@ -369,7 +370,7 @@ This simple split-and-fit procedure gives the maximum likelihood estimate of the
 
 ![A Blue Participation-Intensity Curve and an Orange Curve Closeby]({{ site.url }}/img/pif_participation_intensity_fit.png){: .center-img}
 
-In the figure above, we've fixed a <span>true curve</span>{: .blue} and generated $$N = 250$$ samples $$y, d, x$$ from our generative model. The <span>dashed curve</span>{: .orange} is the fit curve using maximum likelihood. In this case they're quite close, but they needn't always be. If we repeat this process:
+In the figure above, we've fixed a <span>true curve</span>{: .blue} and generated $$N = 250$$ samples $$(y, d, x)$$ from our generative model. The <span>dashed curve</span>{: .orange} is the fit curve using maximum likelihood. In this case they're quite close, but they needn't always be. If we repeat this process:
 
 ![A Blue Participation-Intensity Curve and a Bundle of Orange Curves Around It]({{ site.url }}/img/pif_participation_intensity_fits.png){: .center-img}
 
@@ -378,7 +379,7 @@ The fit curves bundle around the truth, as we would anticipate. We've noted with
 ### Asymptotics
 
 
-## An Interval for the Argmaximum
+## An Interval for the Critical Point
 
 ## Curious Coverage
 
@@ -389,6 +390,8 @@ The fit curves bundle around the truth, as we would anticipate. We've noted with
 [^random-influences]: Profits may be influenced by exogenous factors such as cost of goods sold, shipping costs, or needing to close the bar because of meddling chief security officers.
 
 [^branches]: We're sweeping some details under a rug here. The $$W$$ function is multi-branched, in the same way that the inverse of $$z \mapsto z^2$$ is multi-branched. In our case the argument $$\exp(\lambda)$$ is positive, where only the principal branch is real valued; the other real branch, $$W_{-1}$$, is defined only on $$[-1/e, 0)$$.
+
+[^implicit-function-theorem]: We could have come to this conclusion using the Implicit Function Theorem, which would provide the existence of such a smooth function without providing an expression for its value. Without going into too much detail, the theorem requires that the derivative of $$\exp(\eta) + \eta - \lambda$$ not vanish at the root, and $$\exp(\eta) + 1 > 0$$ everywhere. Looking ahead a bit, the theorem would also allow us to evaluate the partial derivatives needed for the delta method. So the closed form expression is maybe not doing as much work as it seems, but it is aesthetically and practically very nice.
 
 [^not-always-the-case]: It's not always the case. If we only observe $$Y$$, then $$Y = 0$$ can happen either because no purchase occurred, or a purchase resulted in zero profit. When that second case happens with positive probability, things get interesting: we have a zero-inflated model, and the likelihood no longer factors.
 
