@@ -17,8 +17,18 @@ $$
 \newcommand{\P}{\operatorname{P}}
 \newcommand{\E}{\operatorname{E}}
 \newcommand{\sign}{\operatorname{sign}}
-\newcommand{\params}{\mathcal{P}}
+\newcommand{\params}{\theta}
 \newcommand{\dataset}{\mathcal{D}}
+\newcommand{\normal}{\operatorname{Normal}}
+\newcommand{\bernoulli}{\operatorname{Bernoulli}}
+\newcommand{\var}{\operatorname{var}}
+\newcommand{\inlaw}{\overset{\lawof}{\longrightarrow}}
+\newcommand{\inprob}{\overset{\P}{\longrightarrow}}
+\newcommand{\transpose}{\operatorname{T}}
+\newcommand{\information}{\mathcal{I}}
+\newcommand{\observedinfo}{\mathcal{J}}
+\newcommand{\loglik}{\ell}
+\newcommand{\identity}{I}
 $$
 </div>
 
@@ -90,11 +100,11 @@ Thus, we may hopefully imagine that the expected profit has a wave-like shape, c
 
 If we're to have any hope at maximizing the expected profit in practice, we better have some data on hand that records how customers respond to various prices. Since we'll have observed $$X$$ for at most a finite number of possible values, and the purchase decision (and possibly the conditional profit) are random, we need a model to estimate the participation and intensity. Possibly the simplest approach is linear regression for the intensity:
 
-$$ \lawof \left( Y \mid D = 1, X = x \right) = \text{Normal}(\mu = a + bx, \sigma^2) $$ 
+$$ \lawof \left( Y \mid D = 1, X = x \right) = \normal(\mu = a + bx, \sigma^2) $$ 
 
 and a logistic regression for participation:
 
-$$ \lawof \left( D \mid X = x \right) = \text{Bernoulli}(p = s(\alpha + \beta x)) $$
+$$ \lawof \left( D \mid X = x \right) = \bernoulli(p = s(\alpha + \beta x)) $$
 
 where the $$\lawof$$ reads "law of", and we've used the common notation $$s$$ for the logistic function:
 
@@ -302,11 +312,11 @@ Our job is to use this data to estimate the curve's parameters $$a, b, \alpha, \
 
 $$ D = 0 \implies Y = 0 \quad \text{deterministically} $$
 
-$$ \lawof \left( Y \mid D = 1, X = x \right) = \text{Normal}(\mu = a + bx, \sigma^2) $$ 
+$$ \lawof \left( Y \mid D = 1, X = x \right) = \normal(\mu = a + bx, \sigma^2) $$ 
 
-$$ \lawof \left( D \mid X = x \right) = \text{Bernoulli}(p = s(\alpha + \beta x)) $$ 
+$$ \lawof \left( D \mid X = x \right) = \bernoulli(p = s(\alpha + \beta x)) $$ 
  
-Given this setup, we can estimate $$\params = (a, b, \sigma, \alpha, \beta)$$ by maximum likelihood.
+Given this setup, we can estimate the parameters $$\params \defeq (a, b, \sigma, \alpha, \beta)$$ by maximum likelihood.
 
 ### Maximum Likelihood
 
@@ -341,7 +351,7 @@ which results in:
 
 $$
 \begin{align}
-\P(Y \in [y, y + dy] \mid D = 1, X = x) \P(D = 1 & \mid X = x)  \\
+\P(Y \in &[y, y + dy] \mid D = 1, X = x) \P(D = 1 \mid X = x)  \\
 &= s(\alpha + \beta x) \int_y^{y + dy} p(t \mid  D = 1, x) \, dt
 \end{align}
 $$
@@ -378,6 +388,63 @@ The fit curves bundle around the truth, as we would anticipate. We've noted with
 
 ### Asymptotics
 
+Now that we've justified our model fitting procedure as maximizing a likelihood, we can take advantage of the usual theory that follows as a consequence.
+
+First, maximum likelihood estimates (MLEs) are *equivariant*: a transformation of an MLE is again an MLE.[^regularity] So the plug-in estimate (the critical point of the <span>orange curve</span>{: .orange})
+
+$$\hat x^* = x^*(\hat a, \hat b, \hat \alpha, \hat \beta)$$
+
+is the MLE of the critical point of the <span>true participation-intensity curve</span>{: .blue}. 
+
+As before, $$\theta$$ denotes the model parameters. When adorned: $$\theta^*$$ will denote the true values of the parameters and $$\hat \theta$$ will be the model's estimate of the true values. The asymptotic normality of the MLE of parametric models gives us[^convergence-notions]:
+
+$$ \sqrt{n} (\hat \theta - \theta^*) \inlaw \normal(0, \information (\theta^*)^{-1}) $$
+
+where $$\information (\theta^*)^{-1}$$ is the inverse [Fisher information matrix](https://en.wikipedia.org/wiki/Fisher_information) at the true parameters. The [multivariate delta method](https://en.wikipedia.org/wiki/Delta_method) connects this with the critical point, it gives:
+
+$$ \sqrt{n} (\hat x^* - x^*) \inlaw \normal \left( 0, \nabla x^*(\theta^*)^{\transpose} \, \information(\theta^*)^{-1} \, \nabla x^*(\theta^*) \right) $$
+
+A troubling bit here is that the variance of the limiting distribution depends on the *true parameters* $$\theta^*$$, which we don't know[^simulations]. There's a standard bit of trickery we can use to get an approximate law for the critical point estimate in terms of the estimated parameters. After that, we'll work out the derivatives we need, and we'll be ready to construct the interval.
+
+#### Swapping $$\theta^*$$ for $$\hat \theta$$
+
+We have the distributional convergence:
+
+$$ \sqrt{n} (\hat x^* - x^*) \inlaw \normal \left( 0, \nabla x^*(\theta^*)^{\transpose} \, \information(\theta^*)^{-1} \, \nabla x^*(\theta^*) \right) $$
+
+Now, the complicated expression appearing as the variance of the gaussian is a scalar quantity. We can generalize this to a scalar function of $$\theta$$:
+
+$$ v(\theta) \defeq  \nabla x^*(\theta)^{\transpose} \, \information(\theta)^{-1} \, \nabla x^*(\theta) $$
+
+Since both $$x^*$$ and the log-likelihood are smooth functions on their domain of definition, $$v$$ is also a smooth function where defined. Now, as $$\hat \theta$$ is maximum likelihood estimate, we have convergence in probability:
+
+$$ \hat \theta \inprob \theta^* $$
+
+So the continuous mapping theorem gives:
+
+$$ \sqrt{v(\hat \theta)} \inprob \sqrt{v(\theta^*)} $$
+
+Now consider that the ratio $$\sqrt{n}(\hat x^* - x^*) / \sqrt{v(\hat \theta)}$$ is of a numerator that converges in distribution, and a denominator that converges in probability. Slutsky's Theorem applies to such a ratio, and gives the conclusion:
+
+$$ \frac{\sqrt{n}(\hat x^* - x^*)}{\sqrt{v(\hat \theta)}} \inlaw \normal(0, 1) $$
+
+An informal version of this limit is more practically useful, for large $$n$$:
+
+$$ \lawof \left(\hat x^* - x^* \right) \approx \normal \left( 0, \frac{v(\hat \theta)}{n} \right) $$
+
+The last two results *almost* allow us to draw probabilistic conclusions about $$\hat x^*$$ in terms of quantities we can estimate from data. The trouble is the $$\information(\hat \theta)$$ factor remaining in $$v(\hat \theta)$$. This quantity is an expectation over the full joint distribution of the data, notably, it's not conditional on the distribution of $X$! We'd like to replace $$\information$$ with the *observed* information, this is computable in our setting, it's the second derivative of our model's log-likelihood: 
+
+$$\observedinfo(\theta) \defeq \nabla^2 \left( \sum_{i=1}^n \loglik(\theta) \right)$$
+
+This is all possible under standard regularity conditions, and it follows a similar (but more technical) path as the argument we gave above[^asymptotic-reference]. To stay on task, we'll leave the point at that and proceed using the observed information.
+
+Now we turn to computing the gradient and the observed information.
+
+#### The Gradient
+#### The Observed Information
+
+
+
 
 ## An Interval for the Critical Point
 
@@ -396,3 +463,13 @@ The fit curves bundle around the truth, as we would anticipate. We've noted with
 [^not-always-the-case]: It's not always the case. If we only observe $$Y$$, then $$Y = 0$$ can happen either because no purchase occurred, or a purchase resulted in zero profit. When that second case happens with positive probability, things get interesting: we have a zero-inflated model, and the likelihood no longer factors.
 
 [^non-independence]: This is often false in practice, commonly when customers make repeat purchases. A more proper analysis would introduce random effects for customers, but admittedly this is also regularly ignored.
+
+[^regularity]: Equivariance requires no regularity of the transformation at all; it follows from the definition of a maximum. Smoothness matters for the delta method, and we get it from inspection of our closed form expression, so we don't have to fuss much about these issues.
+
+[^convergence-notions]: The $$\inlaw$$ arrow means "in law", also known as "in distribution" and "weakly". The $$\inprob$$ arrow means "in probability". See [here](https://en.wikipedia.org/wiki/Convergence_of_random_variables) for the various notions of convergence of random variables.
+
+[^discarding-sigma]: The asymptotic result we're relying on here technically requires us to retain $$\sigma$$ in the parameter set. It's a standard bit from linear modeling theory that we can discard $$\sigma$$ because it's information-orthogonal to the parameters $$a, b$$, and the splitting of the likelihood (which we will make use of more in the Fisher information calculation) shows it's orthogonal to the logistic parameters $$\alpha, \beta$$. That is, the full information matrix is block diagonal, and $$\sigma$$ resides in its own block.
+
+[^simulations]: Except in our simulations, of course.
+
+[^asymptotic-reference]: See van der Vaart, Asymptotic Statistics, ch. 5, which includes the technical results we'd rely on here.
