@@ -20,3 +20,7 @@ layout: default
   </div>
 
 </article>
+
+{% for script in page.scripts %}
+<script src="{{ script }}" defer></script>
+{% endfor %}

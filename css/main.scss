@@ -51,8 +51,19 @@ $on-laptop:        850px;
         "syntax-highlighting"
 ;
 
+.orange { color: rgb(255, 102, 0); }
 .green { color: lightgreen; }
 .blue  { color: blue;  }
+
+// A highlighter stroke behind text, in the light blue the arcsine figures use
+// to mark time spent ahead (LIGHTBLUE in arcsine_laws/plots.py).
+.highlight-blue {
+  background-color: rgba(134, 182, 239, 0.5);
+  padding: 0 0.15em;
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 
 .theorem, .proposition, .result, .lemma, .proof, .goal {
   margin: 1.5em 0;
@@ -73,6 +84,19 @@ $on-laptop:        850px;
   color: #54d94a;
   font-weight: bold;
   font-style: italic;
+}
+
+// A question posed in the text, kept apart from real quotations. Neutral
+// colors, since blue and orange carry meaning in the arcsine figures. No
+// vertical padding, so the bar is only as tall as the text.
+.question {
+  margin: 1.5em 0;
+  padding: 0 0 0 1em;
+  border-left: 4px solid #52514e;
+
+  > p:last-child {
+    margin-bottom: 0;
+  }
 }
 
 .goal-label {
