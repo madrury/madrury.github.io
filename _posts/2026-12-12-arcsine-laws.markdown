@@ -215,7 +215,7 @@ Feller's complete quote is:
 
 I hope I've explained his meaning.
 
-[^gambling]: I want to state very clearly: I don't endorse gambling. It used here as intellectual and hostorical motivation only.
+[^gambling]: I want to state very clearly: I don't endorse gambling. It is used here as intellectual and hostorical motivation only.
 
 [^magicians]: Besides magicians who skillfully *pretend* to flip a coin to deceive an audience.
 
