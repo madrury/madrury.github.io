@@ -20,7 +20,7 @@ The coin has two sides, and each side is conventionally called a **face**, becau
 
 Coins have off-label uses. Because they are thin circular disks, they can be thrown into the air off your thumb where they will tumble in an arc. When caught, one or the other sides of the coin will be facing upwards. It is a basic fact of physics that each side ends up facing upwards (about) half the time. This is called **flipping** the coin, the whole process is a **coinflip**.
 
-This makes coins useful for **gambling**. The simplest case is a bet between friends on a single coinflip: heads you give me a dollar and tails you get mine. This gets tedious quickly, so we may try to invent more interesting bets: we flip the coin over and over and bet on various properties of the entire **sequence**. 
+This makes coins useful for gambling[^gambling]. The simplest case is a bet between friends on a single coinflip: heads you give me a dollar and tails you get mine. This gets tedious quickly, so we may try to invent more interesting bets: we flip the coin over and over and bet on various properties of the entire **sequence**. 
 
 <div class="walk-animation" data-steps="10" data-interval="1000"></div>
 
@@ -215,6 +215,7 @@ Feller's complete quote is:
 
 I hope I've explained his meaning.
 
+[^gambling]: I want to state very clearly: I don't endorse gambling. It used here as intellectual and hostorical motivation only.
 
 [^magicians]: Besides magicians who skillfully *pretend* to flip a coin to deceive an audience.
 
