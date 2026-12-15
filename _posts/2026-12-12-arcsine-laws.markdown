@@ -20,13 +20,11 @@ The coin has two sides, and each side is conventionally called a **face**, becau
 
 Coins have off-label uses. Because they are thin circular disks, they can be thrown into the air off your thumb where they will tumble in an arc. When caught, one or the other sides of the coin will be facing upwards. It is a basic fact of physics that each side ends up facing upwards (about) half the time. This is called **flipping** the coin, the whole process is a **coinflip**.
 
-This makes coins useful for **gambling**. The simplest case is a bet between friends on a single coinflip: heads you give me a dollar and tails you get mine. This gets tedious quickly, so we may try to invent more interesting bets: we flip the coin over and over and bet on various properties of the entire **sequence**. 
+This makes coins useful for gambling[^gambling]. The simplest case is a bet between friends on a single coinflip: heads you give me a dollar and tails you get mine. This gets tedious quickly, so we may try to invent more interesting bets: we flip the coin over and over and bet on various properties of the entire **sequence**. 
 
 <div class="walk-animation" data-steps="10" data-interval="1000"></div>
 
-It's arguable that the account of people betting on flipping coins is fictional, but it does serve a purpose: it is the simplest possible example of a "game" between two evenly matched players. There is no need to account for player skill since the coin comes up heads or tails equally likely regardless of the intent of the flipper[^magicians]. If we want to study evenly matched games, coinflips are an evocative playground.
-
-We discuss patterns that emerge in sequences of coin flips, or equivalently, in sequences of games between **evenly matched players**.
+It's arguable that the account of people betting on flipping coins is fictional, but it does serve a purpose: it is the simplest possible example of a "game" between two **evenly skilled players**. There is no need to account for player skill since the coin comes up heads or tails equally likely regardless of the intent of the flipper[^magicians]. If we want to study evenly matched games, coinflips are an evocative playground.
 
 ## A Simple Random Walk
 
@@ -34,7 +32,7 @@ Let's take a look at a single sequence of coin flips:
 
 ![A single simple random walk of 50 steps, with each step labeled H or T]({{ site.url }}/img/arcsine-single-walk.png){: .center-img}
 
-This sort of plot is called a **simple random walk**, it's a visual representation of a sequence of coin flipping games. The image in mind is that as you read the plot left to right the line "walks" up and down at random. Each tick on the horizontal axis is a single coin flip, and the value we track on the vertical axis is *how many more heads than tails we've seen so far*.
+This sort of plot is called a **simple random walk**, it's a visual representation of a sequence of coin flipping games[^game-vs-sequence]. The image in mind is that as you read the plot left to right the line "walks" up and down at random. Each tick on the horizontal axis is a single coin flip, and the value we track on the vertical axis is *how many more heads than tails we've seen so far*.
 
 We've annotated the horizontal axis with the outcome of the flip, and you can check that:
 
@@ -45,22 +43,20 @@ This is a single example of what true randomness looks like. The flip here is eq
 
 ## Simple Random Walk**s**
 
-There's not much use looking for clear patterns in a single random walk, it's much more productive to look for patterns in *aggregates*. This is a general truth about randomness, a single random event is very difficult to draw meaningful conclusions from, but interesting phenomena emerge in *aggregates*.
+There's not much use looking for clear patterns in a single random walk, it's much more productive to look for patterns in *aggregates*. This is a general truth about randomness, a single random event is very difficult to draw meaningful conclusions from, but interesting phenomena emerge in aggregates.
 
 ![500 simple random walks of 100 steps each, fanning out from zero]({{ site.url }}/img/arcsine-many-walks.png){: .center-img}
 
-Here we show 500 sequences of coin flips. In each of the 500 sequences we flip the coin 100 times. The original single sequence of flips is highlighted in <span>orange</span>{: .orange}, that's just to orient us; it's an extended version of our original sequence[^fifty-flips].
+Here we show 500 sequences of coin flips. In each of the 500 sequences we flip the coin 100 times. The original single sequence of flips is highlighted in <span>orange</span>{: .orange}, it's an extended version of our original sequence[^fifty-flips].
 
 This takes some getting used to, there are always two numbers in play:
 
-- The number of games in a single sequence, that is, how many times we flip the coin (here: 100).
+- The number of games in a single sequence; that is, how many times we flip the coin (here: 100).
 - The number of sequences we observe (here: 500).
 
 In all, we've flipped the coin 500 × 100 = 50,000 times in this plot, grouped into sequences of 100 flips each.
 
-Here we see some interesting patterns, notably a characteristic "fanning out" of the paths. The center of the fan seems to be more dense, and the outer folds of the fan are thinner (fewer paths).
-
-The end of each path sits at a certain height, and it represents the difference between the number of heads and tails flipped. We can annotate the plot with counts at the edge of the fan: how many paths end up at the various totals after the final flip?
+We see some interesting patterns here, notably a characteristic "fanning out" of the paths[^fanning]. The center of the fan seems to be more dense, and the outer folds of the fan are thinner (fewer paths). The end of each path sits at a certain height, and it represents the difference between the number of heads and tails flipped. We can annotate the plot with counts at the edge of the fan: how many paths end up at the various totals after the final flip?
 
 ![The same 500 random walks, annotated with the number of walks ending at each final score]({{ site.url }}/img/arcsine-many-walks-counts.png){: .center-img}
 
@@ -88,13 +84,13 @@ $$
 y = \frac{20}{\sqrt{2 \pi}} e^{-x^2 / 200}
 $$
 
-We've used de Moivre's formula to draw the <span>orange</span>{: .orange} bell shaped curve. 
+We've used de Moivre's formula to draw the <span>orange</span>{: .orange} bell shaped curve.
 
 ## Statistical Inference
 
 Is there any utility to all this? Very much, it's the basic pattern that supports statistical inference.
 
-For example, suppose we wanted to sort out something like: in our original sequence of 50 flips we ended up flipping heads 28 times, that's 6 more heads than tails, a noticeable imbalance. How unexpected is this? The normal law allows us to make good sense of this question, it completely describes what happens "on average", so we can ask it:
+For example, suppose we wanted to sort out something like: in our original sequence of 50 flips we ended up flipping heads 28 times, that's 6 more heads than tails, a noticeable imbalance. How unexpected is this? The normal law allows us to make good sense of this question, it completely describes what happens "in distribution", so we can ask it:
 
 {% include question.html content="Out of 100 sequences, how many times would we expect to get six more heads than tails?" %}
 
@@ -102,7 +98,7 @@ The answer is visually evident in a plot like the one below: it's the height of 
 
 ![The original 50 step walk beside the normal curve, with the height at a final score of 6 marked]({{ site.url }}/img/arcsine-expected-endpoint.png){: .center-img}
 
-The rough answer is about 8 out of 100. 
+The rough answer is about 8 out of 100 times. 
 
 Is this extreme of a score unexpected? Well, not so much, if we asked:
 
@@ -128,7 +124,7 @@ There's another quality of our sequence that *is* self-evidently extraordinary:
 
 {% include display.html content="**Heads never fell behind!**" %}
 
-Imagine you play a game of skill between yourself and another player, chess, Magic: the Gathering, DOTA, whatever. You play 50 games and keep track of your relative record against the opponent. You never fall behind, the whole time. For all 50 games, you have at least as many wins as your opponent. Fifty games is a sizable number, so **this seems like good evidence that you're the stronger player.**
+Imagine you play a game of skill between yourself and another player, Chess, Magic: the Gathering, DOTA, whatever. You play 50 games and keep track of your relative record against the opponent. You never fall behind, the whole time. For all 50 games, you have at least as many wins as your opponent. Fifty games is a sizable number, so **this seems like good evidence that you're the stronger player.**
 
 Let's look into this. From the perspective of the final score, we ended 6 points ahead. We've already determined how likely it is that we end with this positive a record in the scenario where the players are *evenly matched*. It's our 24% figure from before. That's a pretty common occurrence, so we don't have strong evidence that our winning score is due to our stronger play. We just can't conclude anything about our strength of play over the opponent.
 
@@ -159,9 +155,9 @@ This is a surprising pattern. We argued intuitively that between evenly matched 
 
 In fact, these two outcomes are **equally likely**. It's a shocking theorem, equating the chance of something that seems pedestrian and usual, to the chance of something that seems extreme.
 
-To put this in the context of our example: the chance that a given player never falls behind in 50 evenly matched games is about 11%, exactly the same as the chance of the sequence ending in a tie. That's not a long shot, it's about 1 in 9. The chance that one or the other player never falls behind is twice that, about 22%. An observer would see it a little more than one time in five, and may be tempted to mistakenly conclude that the leading player is much more skilled.
+To put this in the context of our example: the chance that a specific player never falls behind in 50 evenly matched games is about 11%, exactly the same as the chance of the sequence ending in a tie. That's not a long shot, it's about 1 in 9. The chance that one or the other player never falls behind is twice that, about 22%. An observer would see it a little more than one time in five, and may be tempted to mistakenly conclude that the leading player is much more skilled.
 
-[William Feller](https://en.wikipedia.org/wiki/William_Feller), in his classic textbook on probability theory[^textbook], put it so:
+[William Feller](https://en.wikipedia.org/wiki/William_Feller), in his classic textbook on probability theory[^textbook], put it like this:
 
 > We shall encounter theoretical conclusions which not only are unexpected but actually come as a shock to intuition and common sense.
 
@@ -173,7 +169,7 @@ When we cranked up the number of games in a sequence and the number of sequences
 
 ![Histograms of the proportion of time positive for sequences of 50, 250, and 1,250 flips]({{ site.url }}/img/arcsine-time-positive-lengths.png){: .center-img}
 
-The histograms stabilize to a specific shape, this is **Lévy's arcsine law**.
+The proportion of time ahead histograms stabilize to a specific shape, this is **Lévy's arcsine law**:
 
 ![The same three histograms with the arcsine density overlaid]({{ site.url }}/img/arcsine-law-fit.png){: .center-img}
 
@@ -183,17 +179,17 @@ $$
 y = \frac{1}{\pi \sqrt{p(1 - p)}}
 $$
 
-This is called the **arcsine distribution**[^arcsine-name]. The arcsine law says that in a very long sequence of games between evenly matched players, the proportion of time a select player is ahead follows the arcsine curve.
+This is called the **arcsine distribution**[^arcsine-name]. The arcsine law says that in a long sequence of games between evenly matched players, the proportion of time a select player is ahead follows the arcsine curve.
 
 Dissecting the arcsine law into parts allows us to make a quantitative statement about the extent of time each of two evenly matched players is expected to lead. Probably the most revealing dissection is into quarters:
 
 ![Quartiles of the Arcsine Distribution]({{ site.url }}/img/arcsine-quarters.png){: .center-img}
 
-Each vertical cut segments off a quarter of the area. This means that a specific player is expected to lead about 85% or more of the time in about a **quarter** of sequences. If we consider either of the two players, in about **half** of the sequences one or the other player will lead over 85% of the time! It is entirely common that one player's performance over the other's looks dominant, even when the players are evenly matched. Almost no conclusion about the relative skill of the two players can be drawn.
+Each vertical cut segments off a quarter of the area. This means that a specific player is expected to lead about 85% or more of the time in about a **quarter** of sequences. If we consider either of the two players, in about **half** of the sequences one or the other player will lead over 85% of the time! **It is entirely common that one player's performance over the other's looks dominant, even when the players are evenly matched**. Almost no conclusion about the relative skill of the two players can be drawn.
 
 The arcsine law was discovered by [Paul Lévy](https://en.wikipedia.org/wiki/Paul_L%C3%A9vy_(mathematician)) in 1939 in a more sophisticated setting. The version we're discussing here that arises from evenly matched games was discovered and dissected by [William Feller](https://en.wikipedia.org/wiki/William_Feller) and [Kai Lai Chung](https://en.wikipedia.org/wiki/Chung_Kai-lai) in 1949. Feller and Chung gave *exact* formulas for the height of the histogram bars. Feller included this computation as the *third chapter* in his beloved series of textbooks, a challenging read.
 
-## The Beautiful Improbability of the Real
+## The Improbability of the Real
 
 > “Who do you think is lying to us?” Shevek demanded.
 >
@@ -201,13 +197,13 @@ The arcsine law was discovered by [Paul Lévy](https://en.wikipedia.org/wiki/Pau
 >
 > The sister planet shone down upon them, serene and brilliant, a beautiful example of the improbability of the real.[^dispossessed]
 
-The normal law says the final score difference eventually assumes a bell shape centered around a tie, the arcsine law says the time one player is ahead concentrates at the extremes.
+The normal law tells us that the final score difference eventually assumes a bell shape centered around a tie, while the arcsine law says the time one player is ahead concentrates at the extremes.
 
 ![Side by side histograms: final score difference is bell shaped, proportion of time positive piles up at the extremes]({{ site.url }}/img/arcsine-normal-vs-arcsine.png){: .center-img}
 
-That these two laws are both true and real is unsettling. We must be cautious in what we conclude from data, events that seem extraordinary may in fact be the common case. It is notoriously difficult to reason intuitively about random sequences of events.
-
 The law of large numbers says the proportion of heads in a sequence of evenly matched games approaches $$\frac{1}{2}$$, and it's very tempting to read that as "the lead should keep changing hands". But no, it's rather uncommon that the lead changes hands repeatedly, the common case is that the lead wanders away from the axis in one or the other direction. Ties get less and less likely as the sequence gets longer, a tie after 50 flips has probability about 11%, after 100 it's about 8%, and after 250 it's about 5%. Every change in lead must pass through an increasingly rare tie.
+
+That the two laws are both true and real and in tension is unsettling. We must be cautious in what we conclude from data, events that seem extraordinary may in fact be the common case. It is notoriously difficult to reason intuitively about random sequences of events.
 
 Feller's complete quote is:
 
@@ -215,10 +211,15 @@ Feller's complete quote is:
 
 I hope I've explained his meaning.
 
+[^gambling]: I want to state very clearly: I don't endorse gambling. It is used here as intellectual and historical motivation only.
 
 [^magicians]: Besides magicians who skillfully *pretend* to flip a coin to deceive an audience.
 
+[^game-vs-sequence]: We'll use "game" throughout to refer to a single flip of a coin or single matched contest with a win/lose point gained/lost outcome. We'll use "sequence" to mean a procession of such games. The distinction is important to keep clear, and it's tempting to use "game" to refer to both concepts. We've gone for consistency.
+
 [^fifty-flips]: Which we stopped at 50 flips so as not to clutter the plot.
+
+[^fanning]: The shape of the fan maybe seems familiar from algebra textbooks, the envelope is shaped as $$y \approx \sqrt{t}$$. This much follows from elementary properties of covariance between independent random variables (the coin flips).
 
 [^continuity]: We start the area a little to the left of the point 6 because in 50 coin flips, the difference between heads and tails must be even; but the normal law is a continuous approximation and assumes the outcome can assume any value. This is called a *continuity correction* and is not so important here.
 
