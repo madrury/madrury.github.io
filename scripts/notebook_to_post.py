@@ -16,8 +16,10 @@ mechanical parts of the translation are done here:
   prose before it.
 - A leading "# Title" heading becomes the post's title.
 
-The draft is a starting point. Running this again overwrites the post, so
-once the post has been edited, it is the source of truth, not the notebook.
+The draft is a starting point: once the post has been edited, it is the
+source of truth, not the notebook. So the script refuses to write if a post
+with the same slug already exists in _posts/, whatever its date, unless
+--force is given.
 
 Usage
 -----
@@ -43,6 +45,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 FOOTNOTE_OPENER = re.compile(r"\(footnote:\s*", re.IGNORECASE)
 SAVE_FIGURE_CALL = re.compile(r"""save_figure\(\s*\w+\s*,\s*["']([\w.-]+)["']""")
 TITLE_HEADING = re.compile(r"\A#\s+(.+?)\s*(?:\n|\Z)")
+POST_FILE_NAME = re.compile(r"\A\d{4}-\d{2}-\d{2}-(.+)\.(?:markdown|md)\Z")
 
 
 @dataclass
@@ -292,6 +295,26 @@ def draft_post(notebook: Path) -> Draft:
     )
 
 
+def existing_posts(
+    slug: str,
+    output: Path,
+) -> list[Path]:
+    """Posts that a new draft would clobber or duplicate.
+
+    These are the posts in _posts/ with the same slug, whatever their date,
+    since running again on a later day gives a new file name; and the output
+    path itself, if it exists.
+    """
+    posts = []
+    for path in sorted((REPO_ROOT / "_posts").iterdir()):
+        match = POST_FILE_NAME.match(path.name)
+        if match is not None and match.group(1) == slug:
+            posts.append(path)
+    if output.exists() and output.resolve() not in [p.resolve() for p in posts]:
+        posts.append(output)
+    return posts
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("notebook", type=Path, help="The notebook to translate.")
@@ -304,8 +327,12 @@ def main() -> int:
 
     slug = args.slug or args.notebook.stem
     output = args.output or REPO_ROOT / "_posts" / f"{args.date.isoformat()}-{slug}.markdown"
-    if output.exists() and not args.force:
-        print(f"{output} exists; pass --force to overwrite it.", file=sys.stderr)
+    clashes = existing_posts(slug=slug, output=output)
+    if clashes and not args.force:
+        print(f"A post for {slug!r} already exists:", file=sys.stderr)
+        for path in clashes:
+            print(f"    {path}", file=sys.stderr)
+        print("Pass --force to write the draft anyway.", file=sys.stderr)
         return 1
 
     draft = draft_post(args.notebook)
