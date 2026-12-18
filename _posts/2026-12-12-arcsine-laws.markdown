@@ -1,6 +1,6 @@
 ---
 layout: post
-title:  "The Beautiful Improbability of the Real"
+title:  "The Improbability of the Real"
 abstract: In an evenly matched game of skill each player should expect to lead half of the time, so never falling behind your opponent feels like proof that you are a better player. It is not; in the most common cases one or the other player will lead almost the entire time.
 date:   2026-12-12
 categories: statistics
@@ -45,18 +45,22 @@ This is a single example of what true randomness looks like. The flip here is eq
 
 There's not much use looking for clear patterns in a single random walk, it's much more productive to look for patterns in *aggregates*. This is a general truth about randomness, a single random event is very difficult to draw meaningful conclusions from, but interesting phenomena emerge in aggregates.
 
-![500 simple random walks of 100 steps each, fanning out from zero]({{ site.url }}/img/arcsine-many-walks.png){: .center-img}
+![500 simple random walks of 50 steps each, fanning out from zero, with shaded bands that widen like the square root of time]({{ site.url }}/img/arcsine-many-walks.png){: .center-img}
 
-Here we show 500 sequences of coin flips. In each of the 500 sequences we flip the coin 100 times. The original single sequence of flips is highlighted in <span>orange</span>{: .orange}, it's an extended version of our original sequence[^fifty-flips].
+Here we show 500 sequences of coin flips. In each of the 500 sequences we flip the coin 50 times. The original single sequence of flips is highlighted in <span>orange</span>{: .orange}.
 
 This takes some getting used to, there are always two numbers in play:
 
-- The number of games in a single sequence; that is, how many times we flip the coin (here: 100).
+- The number of games in a single sequence; that is, how many times we flip the coin (here: 50).
 - The number of sequences we observe (here: 500).
 
-In all, we've flipped the coin 500 × 100 = 50,000 times in this plot, grouped into sequences of 100 flips each.
+In all, we've flipped the coin 500 × 50 = 25,000 times in this plot, grouped into sequences of 50 flips each.
 
-We see some interesting patterns here, notably a characteristic "fanning out" of the paths[^fanning]. The center of the fan seems to be more dense, and the outer folds of the fan are thinner (fewer paths). The end of each path sits at a certain height, and it represents the difference between the number of heads and tails flipped. We can annotate the plot with counts at the edge of the fan: how many paths end up at the various totals after the final flip?
+We see some interesting patterns here, notably a characteristic "fanning out" of the paths. The center of the fan seems to be more dense, and the outer folds of the fan are thinner (fewer paths). We've <span>shaded the background</span>{: .highlight-grey} here to emphasize the fanning out shape, which maybe seems familiar from algebra textbooks: the shaded region is shaped proportional to $$\sqrt{t}$$.
+
+This fanning is an example of what we mean by a **statistical pattern**: it would never be evident in a single sequence, it is only when we take many paths together in aggregate that the fanning out pattern is observable.
+
+To see another statistical pattern, we focus attention on the endpoints of all the paths. The end of each path sits at a certain height, which represents the difference between the number of heads and tails flipped. We can annotate the plot with counts at the edge of the fan: how many paths end up at the various totals after the final flip?
 
 ![The same 500 random walks, annotated with the number of walks ending at each final score]({{ site.url }}/img/arcsine-many-walks-counts.png){: .center-img}
 
@@ -75,13 +79,13 @@ It would be ambitious to expect that much more can be confidently said than this
 
 ![50,000 random walks beside a histogram of their final scores, with a normal curve overlaid]({{ site.url }}/img/arcsine-normal-law.png){: .center-img}
 
-This shows 50,000 sequences, each of 100 flips. The histogram assumes a perfect and symmetric form, the **normal law**.
+This shows 50,000 sequences, each of 50 flips. The histogram assumes a perfect and symmetric form, the **normal law**.
 
 This is the first, and still the primary, example of a pattern emerging from randomness. It was discovered by [Abraham de Moivre](https://en.wikipedia.org/wiki/Abraham_de_Moivre), who wrote one of the first textbooks on probability, [The Doctrine of Chances](https://en.wikipedia.org/wiki/The_Doctrine_of_Chances). In 1733 he deduced a formula for the histogram's eventual shape, in our case it's:
 
 
 $$
-y = \frac{20}{\sqrt{2 \pi}} e^{-x^2 / 200}
+y = \frac{20}{\sqrt{\pi}} e^{-x^2 / 100}
 $$
 
 We've used de Moivre's formula to draw the <span>orange</span>{: .orange} bell shaped curve.
@@ -216,10 +220,6 @@ I hope I've explained his meaning.
 [^magicians]: Besides magicians who skillfully *pretend* to flip a coin to deceive an audience.
 
 [^game-vs-sequence]: We'll use "game" throughout to refer to a single flip of a coin or single matched contest with a win/lose point gained/lost outcome. We'll use "sequence" to mean a procession of such games. The distinction is important to keep clear, and it's tempting to use "game" to refer to both concepts. We've gone for consistency.
-
-[^fifty-flips]: Which we stopped at 50 flips so as not to clutter the plot.
-
-[^fanning]: The shape of the fan maybe seems familiar from algebra textbooks, the envelope is shaped as $$y \approx \sqrt{t}$$. This much follows from elementary properties of covariance between independent random variables (the coin flips).
 
 [^continuity]: We start the area a little to the left of the point 6 because in 50 coin flips, the difference between heads and tails must be even; but the normal law is a continuous approximation and assumes the outcome can assume any value. This is called a *continuity correction* and is not so important here.
 

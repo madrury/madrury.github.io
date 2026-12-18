@@ -65,6 +65,16 @@ $on-laptop:        850px;
   box-decoration-break: clone;
 }
 
+// The same highlighter in grey, matching the innermost of the stacked √t bands
+// shaded behind the fan of random walks (three layers of grey at alpha 0.1).
+.highlight-grey {
+  background-color: rgba(128, 128, 128, 0.27);
+  padding: 0 0.15em;
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 .theorem, .proposition, .result, .lemma, .proof, .goal {
   margin: 1.5em 0;
   padding: 0.75em 1em;
