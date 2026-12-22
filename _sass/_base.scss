@@ -1,3 +1,7 @@
+@use "sass:color";
+@use "sass:math";
+@use "variables" as *;
+
 /**
  * Reset some basic elements
  */
@@ -34,7 +38,7 @@ h1, h2, h3, h4, h5, h6,
 p, blockquote, pre,
 ol, dl, figure,
 %vertical-rhythm {
-    margin-bottom: $spacing-unit / 2;
+    margin-bottom: math.div($spacing-unit, 2);
 }
 
 ul {
@@ -79,7 +83,7 @@ figcaption {
  */
 table {
     width: 80%;
-    margin: 0 auto $spacing-unit / 2 auto;
+    margin: 0 auto math.div($spacing-unit, 2) auto;
     border-collapse: collapse;
 }
 
@@ -145,7 +149,7 @@ a {
     text-decoration: none;
 
     &:visited {
-        color: darken($brand-color, 15%);
+        color: color.adjust($brand-color, $lightness: -15%);
     }
 
     &:hover {
@@ -162,7 +166,7 @@ a {
 blockquote {
     color: $grey-color;
     border-left: 4px solid $grey-color-light;
-    padding-left: $spacing-unit / 2;
+    padding-left: math.div($spacing-unit, 2);
     font-size: 18px;
 
     > :last-child {
@@ -217,8 +221,8 @@ pre {
     @include media-query($on-laptop) {
         max-width: -webkit-calc(#{$content-width} - (#{$spacing-unit}));
         max-width:         calc(#{$content-width} - (#{$spacing-unit}));
-        padding-right: $spacing-unit / 2;
-        padding-left: $spacing-unit / 2;
+        padding-right: math.div($spacing-unit, 2);
+        padding-left: math.div($spacing-unit, 2);
     }
 }
 
