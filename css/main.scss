@@ -3,56 +3,35 @@
 ---
 @charset "utf-8";
 
+// Load partials from `sass_dir` (defaults to `_sass`). The shared variables
+// and mixins live in _sass/_variables.scss.
+@use "base";
+@use "layout";
+@use "syntax-highlighting";
 
-// Our variables
-$base-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-$base-font-size:   16px;
-$base-font-weight: 400;
-$small-font-size:  $base-font-size * 0.875;
-$base-line-height: 1.5;
-
-$spacing-unit:     30px;
-
-$text-color:       #111;
-$background-color: #f5f5f5;
-$brand-color:      #2a7ae2;
-
-$grey-color:       #828282;
-$grey-color-light: lighten($grey-color, 40%);
-$grey-color-very-light: lighten($grey-color, 45%);
-$grey-color-dark:  darken($grey-color, 25%);
-
-// Width of the content area
-$content-width:    850px;
-
-$on-palm:          600px;
-$on-laptop:        850px;
-
-
-// Use media queries like this:
-// @include media-query($on-palm) {
-//     .wrapper {
-//         padding-right: $spacing-unit / 2;
-//         padding-left: $spacing-unit / 2;
-//     }
-// }
-@mixin media-query($device) {
-    @media screen and (max-width: $device) {
-        @content;
-    }
-}
-
-
-
-// Import partials from `sass_dir` (defaults to `_sass`)
-@import
-        "base",
-        "layout",
-        "syntax-highlighting"
-;
-
+.orange { color: rgb(255, 102, 0); }
 .green { color: lightgreen; }
 .blue  { color: blue;  }
+
+// A highlighter stroke behind text, in the light blue the arcsine figures use
+// to mark time spent ahead (LIGHTBLUE in arcsine_laws/plots.py).
+.highlight-blue {
+  background-color: rgba(134, 182, 239, 0.5);
+  padding: 0 0.15em;
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+// The same highlighter in grey, matching the innermost of the stacked √t bands
+// shaded behind the fan of random walks (three layers of grey at alpha 0.1).
+.highlight-grey {
+  background-color: rgba(128, 128, 128, 0.27);
+  padding: 0 0.15em;
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 
 .theorem, .proposition, .result, .lemma, .proof, .goal {
   margin: 1.5em 0;
@@ -73,6 +52,19 @@ $on-laptop:        850px;
   color: #54d94a;
   font-weight: bold;
   font-style: italic;
+}
+
+// A question posed in the text, kept apart from real quotations. Neutral
+// colors, since blue and orange carry meaning in the arcsine figures. No
+// vertical padding, so the bar is only as tall as the text.
+.question {
+  margin: 1.5em 0;
+  padding: 0 0 0 1em;
+  border-left: 4px solid #52514e;
+
+  > p:last-child {
+    margin-bottom: 0;
+  }
 }
 
 .goal-label {
